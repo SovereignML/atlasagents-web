@@ -4,6 +4,7 @@ import { BRANDING } from "@/configs/branding"
 import { AppProviders } from "@/components/app-providers"
 import { Toaster } from "@/components/ui/sonner"
 import { GoogleTag } from "@/components/google-tag"
+import { MetaPixel } from "@/components/meta-pixel"
 import "./globals.css"
 
 const inter = Inter({
@@ -66,6 +67,7 @@ export default function RootLayout({
         <AppProviders>{children}</AppProviders>
         <Toaster />
         <GoogleTag />
+        <MetaPixel />
       </body>
     </html>
   )
