@@ -1,5 +1,3 @@
-"use client";
-
 import { useState } from 'react';
 import { Linkedin, Instagram } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -207,7 +205,6 @@ function PhotoCard({
       onMouseEnter={() => onHover(member.id)}
       onMouseLeave={() => onHover(null)}
     >
-      {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={member.image}
         alt={member.name}

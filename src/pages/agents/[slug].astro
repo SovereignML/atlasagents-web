@@ -1,0 +1,19 @@
+---
+import Marketing from "@/layouts/Marketing.astro"
+import AgentPage from "@/components/pages/agent-detail"
+import { AGENTS } from "@/configs/agent-marketing"
+
+export function getStaticPaths() {
+  return AGENTS.map((agent) => ({ params: { slug: agent.slug }, props: { agent } }))
+}
+
+const { agent } = Astro.props
+---
+
+<Marketing
+  title={agent.name}
+  description={`${agent.tagline} ${agent.description}`}
+  canonical={`/agents/${agent.slug}`}
+>
+  <AgentPage agent={agent} />
+</Marketing>

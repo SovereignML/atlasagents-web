@@ -1,5 +1,3 @@
-"use client"
-
 import { useState } from "react"
 import { BillingIntervalToggle, type BillingInterval } from "./billing-interval-toggle"
 import { ByosPanel } from "./byos-panel"

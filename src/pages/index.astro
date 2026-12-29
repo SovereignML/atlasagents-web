@@ -1,0 +1,57 @@
+---
+import Base from "@/layouts/Base.astro"
+import Navbar from "@/components/layout/Navbar.astro"
+import Footer from "@/components/layout/footer"
+import Hero from "@/components/marketing/sections/Hero.astro"
+import { AgentRoles } from "@/components/marketing/sections/agent-roles"
+import { Features } from "@/components/ui/features-8"
+import { RuntimeChoice } from "@/components/marketing/sections/runtime-choice"
+import { AgentWheel } from "@/components/marketing/sections/agent-wheel"
+import { CompetitorComparison } from "@/components/marketing/sections/competitor-comparison"
+import { WhatsIncluded } from "@/components/marketing/sections/whats-included"
+import { CapabilitiesGrid } from "@/components/marketing/sections/capabilities-grid"
+import { KnowledgeBaseFAQ } from "@/components/marketing/sections/knowledge-base-faq"
+import { IntegrationConstellation } from "@/components/marketing/sections/integration-constellation"
+import ConsolePreview from "@/components/islands/console-preview"
+import HomePricing from "@/components/islands/home-pricing"
+import ClosingCta from "@/components/islands/closing-cta"
+
+// The page is an ordered argument: which role do I want, what it does, how I
+// drive it, which engine, how it compares, what is included, what it can reach,
+// what it costs, what people ask. Capabilities land immediately above pricing on
+// purpose: everything that justifies the price is stated before the price.
+//
+// Only the `client:visible` sections ship React, once scrolled near. The rest
+// is HTML. Sections accept an optional `index` for ordinal markers; none is
+// passed, so none render.
+//
+// Not rendered here, deliberately: ComparisonTeaser and PricingPreview duplicate
+// sections above; HowDeployWorks and ServerSizes are answered on /pricing;
+// Testimonials has no real, permissioned quotes yet; BackedBy's program
+// memberships are unconfirmed.
+---
+
+<Base>
+  <Navbar />
+  <main class="relative overflow-x-clip min-h-screen">
+    <Hero />
+    <AgentRoles />
+    <Features />
+    <ConsolePreview client:visible={{ rootMargin: "400px" }} />
+    <RuntimeChoice />
+    <AgentWheel client:visible={{ rootMargin: "400px" }} />
+    <CompetitorComparison />
+    <WhatsIncluded />
+    <CapabilitiesGrid />
+    <HomePricing client:visible={{ rootMargin: "400px" }} />
+    <KnowledgeBaseFAQ />
+    <ClosingCta client:visible={{ rootMargin: "400px" }} />
+    <IntegrationConstellation />
+  </main>
+  <Footer />
+</Base>
+
+<script>
+  import "@/scripts/accordion"
+  import "@/scripts/smooth-scroll"
+</script>

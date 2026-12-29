@@ -1,6 +1,3 @@
-"use client";
-
-import Link from "next/link";
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { MagneticButton } from "@/components/marketing/motion/magnetic-button";
@@ -55,9 +52,9 @@ export function ConvergenceCTA() {
           className="inline-flex glass rounded-full p-1.5 gap-2"
         >
           <MagneticButton>
-            <Link href="/login?deploy=true" className="btn-green text-sm px-8 py-3.5">
+            <a href="/login?deploy=true" className="btn-green text-sm px-8 py-3.5">
               Deploy Now
-            </Link>
+            </a>
           </MagneticButton>
           <MagneticButton>
             <a

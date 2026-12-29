@@ -1,4 +1,3 @@
-import Link from "next/link"
 import { Check, X } from "lucide-react"
 import type { PlanConfig } from "@/configs/plans"
 import { formatUsd } from "@/configs/plans"
@@ -94,17 +93,17 @@ function Cta({ plan }: { plan: PlanConfig }) {
 
   if (plan.cta === "start-free") {
     return (
-      <Link
+      <a
         href="/login?deploy=true"
         className={`${base} border border-border-muted text-text-loud hover:border-primary hover:text-primary`}
       >
         Start Free
-      </Link>
+      </a>
     )
   }
 
   return (
-    <Link
+    <a
       href="/login?deploy=true"
       className={`${base} ${
         plan.highlight
@@ -113,7 +112,7 @@ function Cta({ plan }: { plan: PlanConfig }) {
       }`}
     >
       Get Started
-    </Link>
+    </a>
   )
 }
 

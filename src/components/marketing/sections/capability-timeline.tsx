@@ -1,5 +1,3 @@
-"use client";
-
 import { motion } from "framer-motion";
 import { easing } from "@/lib/motion";
 import { SectionOrdinal } from "@/components/marketing/primitives/section-ordinal";

@@ -1,11 +1,8 @@
-"use client";
-
-import { motion } from "framer-motion";
 import {
   Server, UserCog, BookOpen, KeyRound,
   HardDriveDownload, PackageOpen, MessagesSquare, Users, Check, Minus,
 } from "lucide-react";
-import { easing } from "@/lib/motion";
+import { Reveal } from "@/components/marketing/motion/reveal";
 import { BRANDING } from "@/configs/branding";
 import { SectionHeader } from "@/components/marketing/primitives";
 import {
@@ -107,11 +104,10 @@ export function CompetitorComparison({ index }: { index?: number } = {}) {
         />
 
         {/* Matrix — horizontally scrollable on small screens */}
-        <motion.div
-          initial={{ opacity: 0, y: 32, filter: "blur(4px)" }}
-          whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-          viewport={{ once: true, amount: 0.1 }}
-          transition={{ duration: 0.8, ease: easing.outExpo }}
+        <Reveal
+          y={32}
+          duration={0.8}
+          amount={0.1}
           className="-mx-8 overflow-x-auto px-8 md:mx-0 md:overflow-visible md:px-0 max-md:mx-0 max-md:overflow-visible max-md:px-0"
         >
           {/* Phones get the Atlas Agents column only: five products in a 720px
@@ -247,7 +243,7 @@ export function CompetitorComparison({ index }: { index?: number } = {}) {
               </tr>
             </tbody>
           </table>
-        </motion.div>
+        </Reveal>
 
       </div>
     </section>

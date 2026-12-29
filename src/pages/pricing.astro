@@ -1,0 +1,21 @@
+---
+import Marketing from "@/layouts/Marketing.astro"
+import Page, { metadata } from "@/components/pages/pricing"
+import { PricingPicker } from "@/components/marketing/pricing/pricing-picker"
+---
+
+<Marketing {...metadata}>
+  <div class="relative">
+    {/* Soft brand glow behind the hero, fading into the page background. */}
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-x-0 top-0 h-[480px] opacity-60"
+      style="background:radial-gradient(60% 100% at 50% 0%, color-mix(in srgb, var(--primary) 10%, transparent) 0%, transparent 70%)"
+    >
+    </div>
+    <div class="relative">
+      <PricingPicker client:load />
+      <Page />
+    </div>
+  </div>
+</Marketing>

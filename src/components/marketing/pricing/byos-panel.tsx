@@ -1,6 +1,3 @@
-"use client"
-
-import Link from "next/link"
 import { motion } from "framer-motion"
 import { easing } from "@/lib/motion"
 import { BYOS_PLAN, formatUsd } from "@/configs/plans"
@@ -49,12 +46,12 @@ export function ByosPanel({ interval }: { interval: BillingInterval }) {
                 {interval === "year" ? "/yr" : "/mo"} per server
               </span>
             </div>
-            <Link
+            <a
               href="/dashboard/byos/connect"
               className="btn-green text-sm font-bold uppercase px-7 py-3.5 rounded-xl whitespace-nowrap"
             >
               Connect your server <ArrowRight className="w-4 h-4 shrink-0" />
-            </Link>
+            </a>
           </div>
         </div>
       </motion.div>

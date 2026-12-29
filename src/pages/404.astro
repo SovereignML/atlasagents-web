@@ -1,0 +1,12 @@
+---
+import Base from "@/layouts/Base.astro"
+import { NotFound } from "@/components/ui/ghost-404-page"
+---
+
+<Base noindex>
+  <NotFound />
+</Base>
+
+<script>
+  document.querySelector("[data-go-back]")?.addEventListener("click", () => history.back())
+</script>

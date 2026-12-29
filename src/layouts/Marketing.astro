@@ -1,0 +1,14 @@
+---
+import Base from "./Base.astro"
+import Navbar from "@/components/layout/Navbar.astro"
+import Footer from "@/components/layout/footer"
+import type { PageMeta } from "@/lib/page-meta"
+
+type Props = PageMeta
+---
+
+<Base {...Astro.props}>
+  <Navbar />
+  <main class="relative z-10 min-h-screen pt-[100px]"><slot /></main>
+  <Footer />
+</Base>

@@ -1,13 +1,10 @@
-"use client"
-
 import { useState } from "react"
 import { BillingIntervalToggle, type BillingInterval } from "./billing-interval-toggle"
 import { ManagedPlansGrid } from "./managed-plans-grid"
 
 /**
- * The managed plan grid plus its billing toggle. Client-only because the
- * interval is local state; everything around it on the pricing page stays a
- * server component.
+ * The managed plan grid plus its billing toggle. Needs a `client:*`
+ * directive: the interval is local state.
  */
 export function ManagedPlansSection() {
   const [interval, setInterval] = useState<BillingInterval>("month")

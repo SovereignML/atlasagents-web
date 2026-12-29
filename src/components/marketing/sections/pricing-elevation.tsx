@@ -1,7 +1,4 @@
-"use client";
-
 import { useState } from "react";
-import Link from "next/link";
 import { motion } from "framer-motion";
 import { easing } from "@/lib/motion";
 import { ArrowRight } from "lucide-react";
@@ -44,12 +41,12 @@ export function PricingElevation({ index }: { index?: number } = {}) {
         )}
 
         <p className="mt-8 text-center">
-          <Link
+          <a
             href="/pricing"
             className="inline-flex items-center gap-2 text-sm font-medium text-accent-blue-rest hover:underline"
           >
             See full pricing &amp; add-ons <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
+          </a>
         </p>
       </div>
     </section>

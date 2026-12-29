@@ -1,8 +1,4 @@
-"use client";
-
 import { useEffect, useRef, useCallback } from "react";
-import { useReducedMotion } from "framer-motion";
-import Link from "next/link";
 import { BRANDING } from "@/configs/branding"
 import { SectionOrdinal, SectionEyebrow } from "@/components/marketing/primitives";
 
@@ -56,7 +52,6 @@ const STEP = 360 / N;
 const TICK_MS = 2500;
 
 export function AgentWheel({ index }: { index?: number } = {}) {
-  const reduceMotion = useReducedMotion();
   const circleRef = useRef<HTMLDivElement>(null);
   const popupTextRef = useRef<HTMLSpanElement>(null);
   const popupImgLightRef = useRef<HTMLImageElement>(null);
@@ -149,7 +144,7 @@ export function AgentWheel({ index }: { index?: number } = {}) {
     updateSizes();
 
     // Respect "Reduce Motion": size the icons once, but don't auto-rotate.
-    if (reduceMotion) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const interval = setInterval(() => {
       items.forEach((item) => {
@@ -171,7 +166,7 @@ export function AgentWheel({ index }: { index?: number } = {}) {
     }, TICK_MS);
 
     return () => clearInterval(interval);
-  }, [reduceMotion]);
+  }, []);
 
   return (
     <section className="relative overflow-hidden" id="agents">
@@ -200,12 +195,12 @@ export function AgentWheel({ index }: { index?: number } = {}) {
             even homegrown tooling.
           </p>
 
-          <Link
+          <a
             href="/login?deploy=true"
             className="btn-integration-get-started max-lg:mx-auto"
           >
             Connect your stack
-          </Link>
+          </a>
 
           {/* ── Popup pill (desktop only) ── */}
           <div className="absolute top-[calc(100%+59px)] left-0 max-lg:hidden">
@@ -214,7 +209,6 @@ export function AgentWheel({ index }: { index?: number } = {}) {
                 <div className="w-max whitespace-nowrap">
                   <div className="flex gap-1.5 p-1.5 pr-4 items-center">
                     <div className="will-change-transform" style={{ opacity: 1, transform: "none" }}>
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         ref={popupImgLightRef}
                         decoding="async"
@@ -223,7 +217,6 @@ export function AgentWheel({ index }: { index?: number } = {}) {
                         loading="lazy"
                         src="/assets/integrations/github.avif"
                       />
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         ref={popupImgDarkRef}
                         decoding="async"
@@ -252,7 +245,6 @@ export function AgentWheel({ index }: { index?: number } = {}) {
           >
             {/* Same soft halo the orbiting icon nodes use, so the hub reads as
                 one of them — just held steady at the centre. */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               decoding="async"
               alt=""
@@ -261,7 +253,6 @@ export function AgentWheel({ index }: { index?: number } = {}) {
               style={{ width: "300%", height: "300%" }}
               src="/assets/integrations/logo-background.avif"
             />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               decoding="async"
               alt=""
@@ -272,14 +263,12 @@ export function AgentWheel({ index }: { index?: number } = {}) {
             />
 
             {/* {BRANDING.name} brand mark — navy on light, white on dark */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/assets/icons/Blue-Navy-SovereignML.png"
               alt={BRANDING.name}
               draggable={false}
               className="relative z-10 block w-[61px] h-auto select-none object-contain lg:w-[79px] dark:hidden"
             />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/assets/icons/SovereignML-logo-white.svg"
               alt=""
@@ -346,7 +335,6 @@ export function AgentWheel({ index }: { index?: number } = {}) {
                     }}
                   >
                     {/* Logo background glow */}
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       decoding="async"
                       alt="logo background"
@@ -355,7 +343,6 @@ export function AgentWheel({ index }: { index?: number } = {}) {
                       loading="lazy"
                       src="/assets/integrations/logo-background.avif"
                     />
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       decoding="async"
                       alt="logo background"
@@ -368,7 +355,6 @@ export function AgentWheel({ index }: { index?: number } = {}) {
                     {/* The icon itself */}
                     {item.dark ? (
                       <>
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           decoding="async"
                           alt={item.alt}
@@ -380,7 +366,6 @@ export function AgentWheel({ index }: { index?: number } = {}) {
                           loading="lazy"
                           src={item.light}
                         />
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           decoding="async"
                           alt={item.alt}
@@ -394,7 +379,6 @@ export function AgentWheel({ index }: { index?: number } = {}) {
                         />
                       </>
                     ) : (
-                      // eslint-disable-next-line @next/next/no-img-element
                       <img
                         decoding="async"
                         alt={item.alt}

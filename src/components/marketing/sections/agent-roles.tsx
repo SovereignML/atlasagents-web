@@ -1,4 +1,3 @@
-import Link from "next/link"
 import { Section } from "@/components/marketing/primitives"
 import { RevealGroup, RevealItem } from "@/components/marketing/motion/reveal"
 import { AGENTS } from "@/configs/agent-marketing"
@@ -21,7 +20,7 @@ export function AgentRoles({ index }: { index?: number } = {}) {
       <RevealGroup className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {AGENTS.map((agent) => (
           <RevealItem key={agent.slug} className="h-full">
-            <Link
+            <a
               href={`/agents/${agent.slug}`}
               className="group flex h-full flex-col rounded-2xl border border-hero/[0.10] bg-hero/[0.02] p-5 transition-colors hover:border-hero/25 hover:bg-hero/[0.04]"
             >
@@ -38,19 +37,19 @@ export function AgentRoles({ index }: { index?: number } = {}) {
               >
                 What it does →
               </span>
-            </Link>
+            </a>
           </RevealItem>
         ))}
       </RevealGroup>
 
       <div className="mt-8 text-center">
-        <Link
+        <a
           href="/agents"
           className="inline-flex items-center gap-2 text-[14px] font-medium text-signal hover:underline underline-offset-4"
         >
           Compare all eight roles
           <span aria-hidden>→</span>
-        </Link>
+        </a>
       </div>
     </Section>
   )

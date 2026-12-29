@@ -1,5 +1,3 @@
-"use client";
-
 import { motion } from "framer-motion";
 import { TestimonialsColumn, type Testimonial } from "@/components/ui/testimonials-columns-1";
 

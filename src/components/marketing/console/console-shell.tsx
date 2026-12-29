@@ -1,7 +1,4 @@
-"use client"
-
 import type { ReactNode } from "react"
-import Image from "next/image"
 import {
   Activity,
   Bell,
@@ -89,7 +86,7 @@ export function ConsoleShell({
         <div className="flex h-[58px] items-center gap-2.5 border-b border-sidebar-border px-4">
           {/* Still the legacy filename — the Atlas Agents artwork does not
               exist yet (see the org CLAUDE.md note on brand assets). */}
-          <Image
+          <img loading="lazy" decoding="async"
             src="/assets/icons/SovereignML-logo-white.svg"
             alt=""
             width={22}

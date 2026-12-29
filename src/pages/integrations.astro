@@ -1,0 +1,12 @@
+---
+import Marketing from "@/layouts/Marketing.astro"
+import Page, { metadata } from "@/components/pages/integrations"
+---
+
+<Marketing {...metadata}>
+  <Page />
+</Marketing>
+
+<script>
+  import "@/scripts/catalog-filter"
+</script>

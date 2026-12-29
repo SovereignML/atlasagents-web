@@ -1,4 +1,3 @@
-import Link from "next/link"
 import { Section } from "@/components/marketing/primitives"
 import { RevealGroup, RevealItem } from "@/components/marketing/motion/reveal"
 import { CAPABILITIES } from "@/configs/capabilities"
@@ -27,8 +26,8 @@ const ICONS: Record<string, LucideIcon> = {
 }
 
 /**
- * What an agent can actually do. Coming-soon items are shown, dimmed and
- * labelled, rather than hidden — a visitor who finds out later that MCP isn't
+ * What an agent can actually do. Coming-soon items are shown and
+ * labelled rather than hidden — a visitor who finds out later that MCP isn't
  * wired yet trusts the rest of the page less.
  */
 export function CapabilitiesGrid({ index }: { index?: number } = {}) {
@@ -53,9 +52,7 @@ export function CapabilitiesGrid({ index }: { index?: number } = {}) {
           return (
             <RevealItem
               key={cap.id}
-              className={`flex flex-col rounded-2xl border border-hero/[0.10] bg-hero/[0.02] p-5 ${
-                isSoon ? "opacity-55" : ""
-              }`}
+              className="flex flex-col rounded-2xl border border-hero/[0.10] bg-hero/[0.02] p-5"
             >
               <div className="flex items-start justify-between gap-3">
                 <Icon className="h-5 w-5 text-signal" strokeWidth={1.5} aria-hidden />
@@ -81,14 +78,14 @@ export function CapabilitiesGrid({ index }: { index?: number } = {}) {
       <p className="mt-8 mx-auto max-w-[640px] text-center text-[14px] text-hero/50">
         Dimmed capabilities are built but not yet wired end to end. The product lists them
         as coming soon and will not let you enable them.{" "}
-        <Link
+        <a
           href="/integrations"
           target="_blank"
           rel="noopener noreferrer"
           className="text-signal hover:underline underline-offset-4"
         >
           See everything an agent connects to
-        </Link>
+        </a>
         .
       </p>
     </Section>

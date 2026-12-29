@@ -1,5 +1,3 @@
-import Image from "next/image"
-import Link from "next/link"
 import { Section } from "@/components/marketing/primitives"
 import { RevealGroup, RevealItem } from "@/components/marketing/motion/reveal"
 import { RUNTIMES } from "@/configs/runtimes"
@@ -25,7 +23,7 @@ export function RuntimeChoice({ index }: { index?: number } = {}) {
             className="flex flex-col rounded-2xl border border-hero/[0.10] bg-hero/[0.02] p-6"
           >
             <div className="flex items-center gap-3">
-              <Image
+              <img loading="lazy" decoding="async"
                 src={runtime.logo}
                 alt=""
                 width={28}
@@ -69,13 +67,13 @@ export function RuntimeChoice({ index }: { index?: number } = {}) {
       </RevealGroup>
 
       <div className="mt-8 text-center">
-        <Link
+        <a
           href="/runtimes"
           className="inline-flex items-center gap-2 text-[14px] font-medium text-signal hover:underline underline-offset-4"
         >
           Full runtime comparison
           <span aria-hidden>→</span>
-        </Link>
+        </a>
       </div>
     </Section>
   )

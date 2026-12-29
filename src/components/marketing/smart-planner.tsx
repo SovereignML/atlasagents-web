@@ -1,11 +1,8 @@
-"use client"
-
 import { useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import {
   Zap, Terminal, MessageSquare, Search, PenTool, TrendingUp, Share2, Settings, ArrowRight,
 } from "lucide-react"
-import Link from "next/link"
 import { AGENT_CATEGORIES } from "@/configs/agent-categories"
 import { BRANDING } from "@/configs/branding"
 import { easing } from "@/lib/motion"
@@ -93,12 +90,12 @@ export function SmartPlanner() {
                     {selectedAgent.description}
                   </p>
                   <div className="flex flex-wrap gap-3">
-                    <Link
+                    <a
                       href="/login?deploy=true"
                       className="inline-flex items-center gap-2 btn-gradient text-sm px-6 py-3"
                     >
                       Deploy Now <ArrowRight className="w-3.5 h-3.5" />
-                    </Link>
+                    </a>
                     <a
                       href={BRANDING.demoUrl}
                       target="_blank"

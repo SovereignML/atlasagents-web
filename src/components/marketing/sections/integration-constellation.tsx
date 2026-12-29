@@ -1,7 +1,4 @@
-"use client";
-
-import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
+import { Reveal } from "@/components/marketing/motion/reveal";
 import { BRANDING } from "@/configs/branding"
 
 /*
@@ -55,11 +52,14 @@ const ROW_TWO: Integration[] = [
   { file: "elevenlabs.svg", name: "ElevenLabs", mono: true },
 ];
 
-function IconCell({ item }: { item: Integration }) {
+function IconCell({ item, copy = false }: { item: Integration; copy?: boolean }) {
   // Spacing lives on each cell as horizontal margin (not flex `gap`) so two
   // copies of the row tile seamlessly when the marquee wraps at -50%.
   return (
-    <li className="group relative mx-2 shrink-0 md:mx-3">
+    <li
+      aria-hidden={copy || undefined}
+      className={`group relative mx-2 shrink-0 md:mx-3 ${copy ? "motion-reduce:hidden" : ""}`}
+    >
       <span
         role="img"
         aria-label={item.name}
@@ -109,59 +109,47 @@ function IconCell({ item }: { item: Integration }) {
 
 /*
  * Seamless infinite marquee. The icon set renders twice and the track
- * translates by exactly one copy width (-50%); `direction` flips the keyframes
- * so the two rows scroll against each other.
+ * translates by exactly one copy width (-50%); `direction` flips the animation
+ * so the two rows scroll against each other. With reduced motion the second
+ * copy goes away and the row sits still, centred.
  */
 function Marquee({
   items,
   direction,
-  reduce,
 }: {
   items: Integration[];
   direction: "left" | "right";
-  reduce: boolean | null;
 }) {
-  if (reduce) {
-    return (
-      <ul className="flex items-center justify-center">
+  return (
+    <div className="flex w-full overflow-hidden motion-reduce:justify-center">
+      <ul
+        className={`flex w-max flex-none items-center animate-[scroll_50s_linear_infinite] motion-reduce:animate-none ${
+          direction === "right" ? "[animation-direction:reverse]" : ""
+        }`}
+      >
         {items.map((item) => (
           <IconCell key={item.file} item={item} />
         ))}
-      </ul>
-    );
-  }
-
-  const keyframes = direction === "left" ? ["0%", "-50%"] : ["-50%", "0%"];
-
-  return (
-    <div className="flex w-full overflow-hidden">
-      <motion.ul
-        className="flex w-max flex-none items-center"
-        animate={{ x: keyframes }}
-        transition={{ duration: 50, repeat: Infinity, ease: "linear" }}
-      >
-        {[...items, ...items].map((item, i) => (
-          <IconCell key={`${item.file}-${i}`} item={item} />
+        {items.map((item) => (
+          <IconCell key={`${item.file}-copy`} item={item} copy />
         ))}
-      </motion.ul>
+      </ul>
     </div>
   );
 }
 
 export function IntegrationConstellation() {
-  const reduce = useReducedMotion();
-
   return (
     <section
       aria-label="Integrations"
       className="relative isolate overflow-hidden py-20 md:py-28"
     >
       <div className="relative mx-auto w-full max-w-6xl px-2 sm:px-4">
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+        <Reveal
+          y={0}
+          blur={0}
+          duration={0.8}
+          amount={0.3}
           className="relative"
           style={{
             WebkitMaskImage:
@@ -189,23 +177,24 @@ export function IntegrationConstellation() {
                 "radial-gradient(144px 112px at 50% 50%, transparent 30%, #000 75%)",
             }}
           >
-            <Marquee items={ROW_ONE} direction="left" reduce={reduce} />
-            <Marquee items={ROW_TWO} direction="right" reduce={reduce} />
+            <Marquee items={ROW_ONE} direction="left" />
+            <Marquee items={ROW_TWO} direction="right" />
           </div>
 
           {/* Center hub orb */}
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.7 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true, amount: 0.5 }}
-              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
+            <Reveal
+              y={0}
+              blur={0}
+              scale={0.7}
+              delay={0.1}
+              amount={0.5}
               className="relative grid h-[108px] w-[108px] place-items-center md:h-[124px] md:w-[124px]"
             >
               {/* Light mode keeps the white glass orb behind the navy mark.
                   Dark mode has NO orb disc — it read as a shadow blob; the mark
                   floats over the neutral centre pocket instead. */}
-              <Image
+              <img loading="lazy" decoding="async"
                 src="/assets/integrations/logo-background.avif"
                 alt=""
                 aria-hidden
@@ -216,8 +205,8 @@ export function IntegrationConstellation() {
 
               {/* Brand mark — light monochrome on the dark orb, full-colour
                   navy on the light orb. Sized to leave a rim of orb around it. */}
-              <Image
-                src="/assets/icons/Light-Monochrome-SovereignML.png"
+              <img loading="lazy" decoding="async"
+                src="/assets/icons/Light-Monochrome-SovereignML-360.webp"
                 alt=""
                 aria-hidden
                 width={180}
@@ -225,7 +214,7 @@ export function IntegrationConstellation() {
                 className="relative hidden h-[84px] w-auto object-contain md:h-[96px] dark:block"
                 style={{ filter: "drop-shadow(0 2px 8px rgba(0,0,0,0.45))" }}
               />
-              <Image
+              <img loading="lazy" decoding="async"
                 src="/assets/icons/Blue-Navy-SovereignML.png"
                 alt=""
                 aria-hidden
@@ -234,9 +223,9 @@ export function IntegrationConstellation() {
                 className="relative block h-[84px] w-auto object-contain md:h-[96px] dark:hidden"
               />
               <span className="sr-only">{BRANDING.name}</span>
-            </motion.div>
+            </Reveal>
           </div>
-        </motion.div>
+        </Reveal>
       </div>
     </section>
   );

@@ -1,4 +1,3 @@
-import Link from "next/link"
 import { Section, IncludedList } from "@/components/marketing/primitives"
 import { INCLUDED_EVERYWHERE } from "@/configs/deployment-modes"
 
@@ -21,14 +20,14 @@ export function WhatsIncluded({ index }: { index?: number } = {}) {
       <p className="mt-8 mx-auto max-w-[640px] text-center text-[14px] text-hero/50">
         Plans differ by credits, live agents, and seats, not by whether your data is
         isolated.{" "}
-        <Link
+        <a
           href="/pricing"
           target="_blank"
           rel="noopener noreferrer"
           className="text-signal hover:underline underline-offset-4"
         >
           See what does change
-        </Link>
+        </a>
         .
       </p>
     </Section>

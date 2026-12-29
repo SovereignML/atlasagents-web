@@ -1,5 +1,3 @@
-"use client";
-
 export const easing = {
   outExpo: [0.16, 1, 0.3, 1] as const,
   inOutCubic: [0.65, 0, 0.35, 1] as const,

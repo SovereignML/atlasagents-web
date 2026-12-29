@@ -1,0 +1,65 @@
+---
+// Google tag, Meta Pixel, PostHog and ad-click capture, once per page.
+// Production builds only, so local dev doesn't pollute conversions.
+//
+// Google: Consent Mode v2 defaults are set BEFORE the tag config. This site has
+// no consent banner, so in the EEA, UK and Switzerland ad/analytics storage
+// stays denied and Google gets only cookieless pings (conversions are modeled).
+// If a banner ships, call gtag('consent', 'update', { ... }) from it on Accept.
+//
+// Meta: every navigation is a full page load, so the stock snippet's PageView
+// covers them all. Lead fires on any click through to /register; the completed
+// signup is reported server-side by the app.
+const GOOGLE_TAG_ID = "AW-18482306958"
+const META_PIXEL_ID = "1165558642835616"
+
+const CONSENT_REGIONS = [
+  // EU/EEA
+  "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU",
+  "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES",
+  "SE", "IS", "LI", "NO",
+  // UK, Switzerland
+  "GB", "CH",
+]
+
+const enabled = import.meta.env.PROD
+---
+
+{
+  enabled && (
+    <>
+      <script is:inline define:vars={{ GOOGLE_TAG_ID, CONSENT_REGIONS }}>
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { dataLayer.push(arguments); };
+        gtag("consent", "default", {
+          ad_storage: "denied",
+          ad_user_data: "denied",
+          ad_personalization: "denied",
+          analytics_storage: "denied",
+          region: CONSENT_REGIONS,
+        });
+        gtag("js", new Date());
+        gtag("config", GOOGLE_TAG_ID);
+      </script>
+      <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_TAG_ID}`} />
+      <script is:inline define:vars={{ META_PIXEL_ID }}>
+        !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+        fbq("init", META_PIXEL_ID);
+        fbq("track", "PageView");
+      </script>
+      <noscript>
+        <img
+          height="1"
+          width="1"
+          style="display:none"
+          alt=""
+          src={`https://www.facebook.com/tr?id=${META_PIXEL_ID}&ev=PageView&noscript=1`}
+        />
+      </noscript>
+    </>
+  )
+}
+
+<script>
+  import "@/scripts/analytics"
+</script>
