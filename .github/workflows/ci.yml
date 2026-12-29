@@ -66,5 +66,5 @@ jobs:
       - uses: actions/checkout@v7
       - run: docker build -t atlasagents-web:ci .
       - run: docker run -d --name web -p 3002:3000 atlasagents-web:ci
-      - run: curl -s --retry 10 --retry-connrefused --retry-delay 1 -o /dev/null http://localhost:3002/
+      - run: curl -s --retry 10 --retry-all-errors --retry-delay 1 -o /dev/null http://localhost:3002/
       - run: scripts/check-server.sh http://localhost:3002
