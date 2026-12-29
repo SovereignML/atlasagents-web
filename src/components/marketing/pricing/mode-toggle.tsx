@@ -1,5 +1,3 @@
-"use client"
-
 import { useId } from "react"
 import { motion } from "framer-motion"
 import { spring } from "@/lib/motion"

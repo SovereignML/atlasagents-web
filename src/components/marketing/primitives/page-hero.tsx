@@ -1,5 +1,4 @@
 import type { ReactNode } from "react"
-import Link from "next/link"
 import { cn } from "@/lib/utils"
 import { Reveal } from "@/components/marketing/motion/reveal"
 import { SectionEyebrow } from "./section"
@@ -66,18 +65,18 @@ export function PageHero({
         {(primary || secondary) && (
           <div className="mt-8 flex flex-wrap items-center gap-3">
             {primary && (
-              <Link href={primary.href} className="btn-green !py-3 !px-7 !text-[15px]">
+              <a href={primary.href} className="btn-green !py-3 !px-7 !text-[15px]">
                 {primary.label}
-              </Link>
+              </a>
             )}
             {secondary && (
-              <Link
+              <a
                 href={secondary.href}
                 className="inline-flex h-11 items-center gap-2 rounded-full border border-hero/[0.14] px-6 text-[15px] font-medium text-hero-white transition-colors hover:border-hero/30 hover:bg-hero/[0.04]"
               >
                 {secondary.label}
                 <span aria-hidden>→</span>
-              </Link>
+              </a>
             )}
           </div>
         )}

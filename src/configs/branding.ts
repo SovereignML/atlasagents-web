@@ -40,7 +40,7 @@ export const BRANDING = {
   parentCompanyUrl: "https://sovereignml.com",
   // Hosts served before the Atlas Agents rename. They stay canonical — so they
   // can't be claimed as white-label custom domains (src/lib/host.ts) — and are
-  // redirected in next.config.ts. Split by destination: `site` hosts belong to
+  // redirected in the Caddyfile. Split by destination: `site` hosts belong to
   // the marketing site, `app` hosts to the dashboard, so a stale marketing
   // bookmark doesn't dump the visitor in the dashboard.
   //
@@ -54,14 +54,14 @@ export const BRANDING = {
   // Do NOT delete entries from this list to "retire" a redirect — removing a
   // host here also drops it from canonicalHosts() in src/lib/host.ts, which is
   // what stops a reseller claiming it as their own custom domain. Retire the
-  // redirect in next.config.ts and leave the host listed here.
+  // redirect in the Caddyfile and leave the host listed here.
   legacyHosts: {
     site: ["sovereignml.com", "www.sovereignml.com"],
     app: ["app.sovereignml.com"],
   },
   legacyName: "SovereignML",
-  appUrl: process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000",
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://atlasagents.dev",
+  appUrl: import.meta.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000",
+  siteUrl: import.meta.env.NEXT_PUBLIC_SITE_URL ?? "https://atlasagents.dev",
   supportEmail: "support@atlasagents.dev",
   noreplyEmail: "noreply@atlasagents.dev",
   billingEmail: "billing@atlasagents.dev",

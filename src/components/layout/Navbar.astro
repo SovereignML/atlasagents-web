@@ -1,0 +1,123 @@
+---
+import { BRANDING } from "@/configs/branding"
+
+// Five entries, deliberately. Runtimes, Integrations, Security and API are all
+// still reachable from the footer and from the pages that link to them; a nav
+// that lists every page is a sitemap, not a way in.
+const NAV_LINKS = [
+  { href: "/agents", label: "Agents" },
+  { href: "/#features", label: "Features" },
+  { href: "/#pricing", label: "Pricing" },
+  { href: "/docs", label: "Docs" },
+  { href: "/blog", label: "Blog" },
+]
+---
+
+{/* No auth backend here: the account link always reads "Log In" and crosses to the app. */}
+<nav
+  id="site-nav"
+  class="site-nav fixed top-5 left-1/2 -translate-x-1/2 w-[95%] max-w-[1100px] h-[64px] z-50 flex items-center rounded-2xl"
+>
+  <div class="flex justify-between items-center w-full px-6">
+    <a href="/" class="flex items-center gap-2.5 text-xl font-bold text-white">
+      <img src="/assets/icons/SovereignML-logo-white.svg" alt="" width="28" height="28" class="shrink-0" />
+      {BRANDING.name}
+    </a>
+
+    <div class="hidden lg:flex gap-6">
+      {
+        NAV_LINKS.map((link) => (
+          <a
+            href={link.href}
+            class="relative group text-white/60 hover:text-white text-sm font-medium transition-colors"
+          >
+            {link.label}
+            <span class="absolute left-0 -bottom-1 h-px w-full bg-white origin-left scale-x-0 transition-transform duration-300 group-hover:scale-x-100" />
+          </a>
+        ))
+      }
+    </div>
+
+    <div class="hidden lg:flex items-center gap-3">
+      <a href="/login" class="text-white/70 hover:text-white text-sm font-medium transition-colors">Log In</a>
+      <a
+        href={BRANDING.demoUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-gradient !py-2 !px-5 !text-sm"
+      >
+        Book Demo
+      </a>
+    </div>
+
+    <button
+      id="menu-open"
+      type="button"
+      class="lg:hidden flex flex-col justify-between w-[26px] h-[18px] bg-transparent border-none cursor-pointer"
+      aria-label="Toggle menu"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+    >
+      <span class="w-full h-[2px] rounded-full bg-white"></span>
+      <span class="w-full h-[2px] rounded-full bg-white"></span>
+      <span class="w-full h-[2px] rounded-full bg-white"></span>
+    </button>
+  </div>
+</nav>
+
+<div
+  id="mobile-menu"
+  inert
+  class="mobile-menu fixed inset-0 z-[1000] flex flex-col items-center justify-center gap-6 bg-background-plain"
+>
+  <button id="menu-close" type="button" class="absolute top-8 right-8 text-text-loud" aria-label="Close menu">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M6 6l12 12M6 18L18 6"></path>
+    </svg>
+  </button>
+
+  <div class="mobile-menu-items flex flex-col items-center gap-6">
+    {
+      NAV_LINKS.map((link, i) => (
+        <a
+          href={link.href}
+          style={`--reveal-delay:${(0.1 + i * 0.05).toFixed(2)}s`}
+          class="text-text-loud text-xl font-medium hover:text-accent-blue-rest transition-colors"
+        >
+          {link.label}
+        </a>
+      ))
+    }
+    <hr class="border-border-muted w-32" style="--reveal-delay:0.35s" />
+    <a href={BRANDING.demoUrl} target="_blank" rel="noopener noreferrer" class="btn-clean-secondary" style="--reveal-delay:0.4s">Book Demo</a>
+    <a href="/login" class="btn-antimetal" style="--reveal-delay:0.45s">Log In</a>
+  </div>
+</div>
+
+<script>
+  const nav = document.getElementById("site-nav")!
+  const menu = document.getElementById("mobile-menu")!
+  const openButton = document.getElementById("menu-open")!
+  const closeButton = document.getElementById("menu-close")!
+
+  // Solidify the bar once the user scrolls past the hero's top edge.
+  const onScroll = () => nav.toggleAttribute("data-scrolled", window.scrollY > 24)
+  onScroll()
+  window.addEventListener("scroll", onScroll, { passive: true })
+
+  function setMenu(open: boolean) {
+    menu.toggleAttribute("data-open", open)
+    menu.inert = !open
+    openButton.setAttribute("aria-expanded", String(open))
+    ;(open ? closeButton : openButton).focus({ preventScroll: true })
+  }
+
+  openButton.addEventListener("click", () => setMenu(true))
+  closeButton.addEventListener("click", () => setMenu(false))
+  menu.addEventListener("click", (e) => {
+    if ((e.target as Element).closest("a")) setMenu(false)
+  })
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && menu.hasAttribute("data-open")) setMenu(false)
+  })
+</script>

@@ -1,5 +1,3 @@
-"use client";
-
 import { motion } from "framer-motion";
 import { easing } from "@/lib/motion";
 import { SmartPlanner } from "@/components/marketing/smart-planner";

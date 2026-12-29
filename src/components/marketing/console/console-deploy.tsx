@@ -1,6 +1,3 @@
-"use client"
-
-import Image from "next/image"
 import { ArrowLeft, Check } from "lucide-react"
 import { cn } from "@/lib/utils"
 
@@ -91,7 +88,7 @@ export function ConsoleDeploy({
                   </span>
                 )}
                 <span className="grid size-11 place-items-center rounded-[11px] border border-border bg-muted">
-                  <Image src={r.logo} alt="" width={24} height={24} className="size-6" />
+                  <img loading="lazy" decoding="async" src={r.logo} alt="" width={24} height={24} className="size-6" />
                 </span>
                 <span className="mt-2.5 flex items-center gap-2 text-[14px] font-medium">
                   {r.label}

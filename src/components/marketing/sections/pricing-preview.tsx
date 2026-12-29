@@ -1,4 +1,3 @@
-import Link from "next/link"
 import { Section } from "@/components/marketing/primitives"
 import { ManagedPlansSection } from "@/components/marketing/pricing"
 import { BYOS_PLAN, formatUsd } from "@/configs/plans"
@@ -19,20 +18,20 @@ export function PricingPreview() {
       <ManagedPlansSection />
 
       <div className="mt-10 flex flex-wrap items-center gap-6">
-        <Link
+        <a
           href="/pricing"
           className="inline-flex items-center gap-2 text-[14px] font-medium text-signal hover:underline underline-offset-4"
         >
           Server sizes, credits, overage and add-ons
           <span aria-hidden>→</span>
-        </Link>
-        <Link
+        </a>
+        <a
           href="/pricing#byos"
           className="inline-flex items-center gap-2 text-[14px] font-medium text-hero/60 hover:text-hero-white"
         >
           Already own a server? {formatUsd(BYOS_PLAN.displayPriceMonthly)}/mo
           <span aria-hidden>→</span>
-        </Link>
+        </a>
       </div>
     </Section>
   )

@@ -1,4 +1,3 @@
-import Link from "next/link"
 import { Section, SpecTable, type SpecColumn } from "@/components/marketing/primitives"
 import { SERVER_TYPES } from "@/configs/server-types"
 import { formatUsd } from "@/configs/plans"
@@ -51,20 +50,20 @@ export function ServerSizes({ index }: { index?: number } = {}) {
       />
 
       <div className="mt-8 flex flex-wrap items-center gap-6">
-        <Link
+        <a
           href="/pricing#sizes"
           className="inline-flex items-center gap-2 text-[14px] font-medium text-signal hover:underline underline-offset-4"
         >
           All nine sizes and dedicated CPU
           <span aria-hidden>→</span>
-        </Link>
-        <Link
+        </a>
+        <a
           href="/pricing#byos"
           className="inline-flex items-center gap-2 text-[14px] font-medium text-hero/60 hover:text-hero-white"
         >
           Or bring your own server
           <span aria-hidden>→</span>
-        </Link>
+        </a>
       </div>
     </Section>
   )

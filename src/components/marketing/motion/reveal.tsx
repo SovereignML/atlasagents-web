@@ -1,86 +1,60 @@
-"use client";
+import type { ComponentPropsWithoutRef, CSSProperties, ElementType } from "react"
 
-import { motion, type HTMLMotionProps } from "framer-motion";
-import { revealVariants, revealGroupVariants, viewport } from "@/lib/motion";
+interface RevealProps extends ComponentPropsWithoutRef<"div"> {
+  /** Render as a different element. */
+  as?: ElementType
+}
 
-type MotionTag =
-  | "div"
-  | "section"
-  | "li"
-  | "ul"
-  | "span"
-  | "header"
-  | "article"
-  | "h1"
-  | "h2"
-  | "h3"
-  | "p"
-  | "nav"
-  | "footer";
-
-interface RevealProps extends HTMLMotionProps<"div"> {
-  /** Extra delay (s) before this element reveals — handy outside a RevealGroup. */
-  delay?: number;
-  /** Vertical travel distance (px). Defaults to the shared 24px. */
-  y?: number;
-  /** Render as a different element while keeping the motion behavior. */
-  as?: MotionTag;
+interface RevealOptions {
+  /** Extra delay (s) before this element reveals. */
+  delay?: number
+  /** Vertical travel (px). */
+  y?: number
+  /** Duration (s). */
+  duration?: number
+  /** Starting blur (px). */
+  blur?: number
+  /** Starting scale. */
+  scale?: number
+  /** Share of the element that must be on screen first. */
+  amount?: number
 }
 
 /**
- * Standard "fade up + de-blur on scroll into view" entrance. Encapsulates the
- * pattern repeated across the marketing site so sections stay consistent.
- * Honors prefers-reduced-motion automatically via the surrounding
- * <MotionConfig reducedMotion="user"> (transform/blur dropped, opacity kept).
+ * Standard "fade up + de-blur on scroll into view" entrance.
+ *
+ * Renders plain markup: `scripts/reveal.ts` marks the element `data-shown` and
+ * the `reveal-in` keyframes in globals.css do the rest, so using this costs no
+ * client React. Reduced motion is handled in the same CSS.
  */
-export function Reveal({ delay = 0, y = 24, as = "div", children, ...props }: RevealProps) {
-  const Tag = motion[as] as typeof motion.div;
-  return (
-    <Tag
-      initial="hidden"
-      whileInView="show"
-      viewport={viewport.once}
-      variants={{
-        hidden: { opacity: 0, y, filter: "blur(4px)" },
-        show: {
-          opacity: 1,
-          y: 0,
-          filter: "blur(0px)",
-          transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1], delay },
-        },
-      }}
-      {...props}
-    >
-      {children}
-    </Tag>
-  );
+export function Reveal({
+  as: Tag = "div",
+  delay,
+  y,
+  duration,
+  blur,
+  scale,
+  amount,
+  style,
+  ...props
+}: RevealProps & RevealOptions) {
+  const vars = {
+    ...(delay !== undefined && { "--reveal-delay": `${delay}s` }),
+    ...(y !== undefined && { "--reveal-y": `${y}px` }),
+    ...(duration !== undefined && { "--reveal-duration": `${duration}s` }),
+    ...(blur !== undefined && { "--reveal-blur": `${blur}px` }),
+    ...(scale !== undefined && { "--reveal-scale": scale }),
+    ...style,
+  } as CSSProperties
+  return <Tag data-reveal={amount ?? ""} style={vars} {...props} />
 }
 
-/**
- * Parent wrapper that staggers the entrance of any nested <RevealItem> children.
- * Children should NOT set their own initial/whileInView — they inherit from here.
- */
-export function RevealGroup({ as = "div", children, ...props }: RevealProps) {
-  const Tag = motion[as] as typeof motion.div;
-  return (
-    <Tag
-      initial="hidden"
-      whileInView="show"
-      viewport={viewport.once}
-      variants={revealGroupVariants}
-      {...props}
-    >
-      {children}
-    </Tag>
-  );
+/** Staggers the entrance of any <RevealItem> inside it. */
+export function RevealGroup({ as: Tag = "div", ...props }: RevealProps) {
+  return <Tag data-reveal-group="" {...props} />
 }
 
-/** Child of <RevealGroup>; reveals in sequence with the shared variant. */
-export function RevealItem({ as = "div", children, ...props }: Omit<RevealProps, "delay" | "y">) {
-  const Tag = motion[as] as typeof motion.div;
-  return (
-    <Tag variants={revealVariants} {...props}>
-      {children}
-    </Tag>
-  );
+/** Child of <RevealGroup>; reveals in sequence. */
+export function RevealItem({ as: Tag = "div", ...props }: RevealProps) {
+  return <Tag data-reveal-item="" {...props} />
 }

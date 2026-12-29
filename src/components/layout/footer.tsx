@@ -1,5 +1,3 @@
-import Image from "next/image"
-import Link from "next/link"
 import { BRANDING } from "@/configs/branding"
 
 function ExternalLinkArrow() {
@@ -82,7 +80,7 @@ export default function Footer() {
       <div className="footer-background pointer-events-none absolute bottom-0 left-0 -z-10 h-[2709px] w-full">
         <div className="absolute top-[1183px] lg:top-[886px] left-1/2 -translate-x-1/2 w-[3088px] h-[960px] pointer-events-none dark:hidden">
           <div className="absolute top-0 left-0 h-[960px] w-[1440px]">
-            <Image
+            <img decoding="async"
               alt=""
               aria-hidden
               className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 max-w-none bg-drift"
@@ -93,7 +91,7 @@ export default function Footer() {
             />
           </div>
           <div className="absolute top-0 right-0 h-[960px] w-[1440px]">
-            <Image
+            <img decoding="async"
               alt=""
               aria-hidden
               className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 max-w-none bg-drift bg-drift--reverse"
@@ -144,9 +142,9 @@ export default function Footer() {
                 }
 
                 return (
-                  <Link key={link.label} className={className} href={link.href}>
+                  <a key={link.label} className={className} href={link.href}>
                     {link.label}
-                  </Link>
+                  </a>
                 )
               })}
             </div>

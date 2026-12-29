@@ -1,4 +1,3 @@
-import Link from "next/link"
 import { Section, SpecTable, Yes, No, type SpecColumn } from "@/components/marketing/primitives"
 import { BRANDING } from "@/configs/branding"
 
@@ -76,13 +75,13 @@ export function ComparisonTeaser() {
       <SpecTable columns={COLUMNS} rows={ROWS} />
 
       <div className="mt-8">
-        <Link
+        <a
           href="/comparison"
           className="inline-flex items-center gap-2 text-[14px] font-medium text-signal hover:underline underline-offset-4"
         >
           The full comparison, including when we are the wrong answer
           <span aria-hidden>→</span>
-        </Link>
+        </a>
       </div>
     </Section>
   )

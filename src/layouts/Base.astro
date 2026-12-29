@@ -1,0 +1,55 @@
+---
+import "@/styles/globals.css"
+import { Font } from "astro:assets"
+import Analytics from "@/components/Analytics.astro"
+import { BRANDING } from "@/configs/branding"
+import type { PageMeta } from "@/lib/page-meta"
+
+type Props = PageMeta & { noindex?: boolean }
+
+const DEFAULT_DESCRIPTION =
+  "Deploy an AI specialist onto a server that is yours. Pick a role, pick a runtime (OpenClaw or Hermes), and Atlas Agents provisions the box, installs the engine, and hands you a working agent at its own URL. Isolated instance, open runtimes, no lock-in. From $9/mo, or run it on hardware you already own."
+
+const { title, description = DEFAULT_DESCRIPTION, canonical = "/", noindex = false } = Astro.props
+const site = BRANDING.siteUrl.replace(/\/$/, "")
+const socialTitle = `${BRANDING.name}: AI agents on servers you own`
+---
+
+<!doctype html>
+<!-- Dark-only: the `dark` class is hard-coded, so there is no theme script or flash. -->
+<html lang="en" class="dark h-full antialiased" style="color-scheme: dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {/* Entrance states only hide content when scripts can reveal it again. */}
+    <script is:inline>document.documentElement.classList.add("js")</script>
+    <noscript>
+      {/* framer-motion islands are prerendered in their hidden start state. */}
+      <style is:inline>[style*="opacity:0"]{opacity:1!important;transform:none!important;filter:none!important}</style>
+    </noscript>
+    <title>{title ? `${title} | ${BRANDING.name}` : BRANDING.name}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical === "/" ? site : `${site}${canonical}`} />
+    <meta property="og:title" content={socialTitle} />
+    <meta property="og:description" content={DEFAULT_DESCRIPTION} />
+    <meta property="og:url" content={site} />
+    <meta property="og:site_name" content={BRANDING.name} />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={socialTitle} />
+    <meta name="twitter:description" content={DEFAULT_DESCRIPTION} />
+    <link rel="icon" href="/assets/favicon.png" />
+    <link rel="apple-touch-icon" href="/assets/favicon.png" />
+    <Font cssVariable="--font-body" preload />
+    <Font cssVariable="--font-geist-mono" />
+  </head>
+  <body class="min-h-full flex flex-col">
+    <slot />
+    <Analytics />
+    <script>
+      import "@/scripts/reveal"
+      import "@/scripts/chatwoot"
+    </script>
+  </body>
+</html>

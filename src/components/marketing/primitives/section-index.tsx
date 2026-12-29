@@ -1,4 +1,3 @@
-import Link from "next/link"
 import { Reveal } from "@/components/marketing/motion/reveal"
 
 export type IndexEntry = {
@@ -25,7 +24,7 @@ export function SectionIndex({ entries }: { entries: IndexEntry[] }) {
         <ul className="divide-y divide-hero/[0.06]">
           {entries.map((entry, i) => (
             <li key={entry.href}>
-              <Link
+              <a
                 href={entry.href}
                 className="group flex items-baseline gap-4 px-5 py-4 transition-colors hover:bg-hero/[0.03] sm:gap-6"
               >
@@ -51,7 +50,7 @@ export function SectionIndex({ entries }: { entries: IndexEntry[] }) {
                 >
                   ↓
                 </span>
-              </Link>
+              </a>
             </li>
           ))}
         </ul>

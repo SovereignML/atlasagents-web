@@ -1,0 +1,88 @@
+---
+// Vertical guide lines, outermost pair first: position, gradient stops, delay (s).
+const LINES = [
+  ["top-0 left-[15%] h-full", "75%, transparent", 0.5],
+  ["top-0 right-[15%] h-full", "75%, transparent", 0.5],
+  ["top-0 left-[28%] h-[85%]", "75%, transparent", 0.4],
+  ["top-0 right-[28%] h-[85%]", "75%, transparent", 0.4],
+  ["top-[7%] left-[37%] h-[70%]", "60%, transparent 90%", 0.2],
+  ["top-[7%] right-[37%] h-[70%]", "60%, transparent 90%", 0.2],
+  ["top-[14%] left-[44%] h-[60%]", "75%, transparent 90%", 0.3],
+  ["top-[14%] right-[44%] h-[60%]", "75%, transparent 90%", 0.3],
+] as const
+
+// Entrance order: badge, headline, lead, call to action.
+const enter = (i: number) =>
+  `--reveal-y:48px;--reveal-delay:${(0.4 + i * 0.1).toFixed(1)}s`
+---
+
+  {/* ─── Hero background gradient ─── */}
+  <div class="home-hero-background-gradient absolute top-0 left-0 h-[1600px] w-full lg:h-[2070px]">
+    <div class="absolute top-[500px] left-1/2 -translate-x-1/2 w-[3088px] h-[960px] pointer-events-none dark:hidden">
+      <div class="absolute top-0 left-0 h-[960px] w-[1440px]">
+        <img decoding="async"
+          alt=""
+          aria-hidden="true"
+          class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 max-w-none"
+          width="1884"
+          height="1124"
+          loading="lazy"
+          src="/assets/footer/background-transition.avif"
+        />
+      </div>
+      <div class="absolute top-0 right-0 h-[960px] w-[1440px]">
+        <img decoding="async"
+          alt=""
+          aria-hidden="true"
+          class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 max-w-none"
+          width="1884"
+          height="1124"
+          loading="lazy"
+          src="/assets/footer/background-transition.avif"
+        />
+      </div>
+    </div>
+  </div>
+
+<section class="relative w-full min-h-screen flex items-center justify-center overflow-hidden pt-24">
+  <div class="absolute inset-0 overflow-hidden pointer-events-none">
+    {
+      LINES.map(([position, stops, delay]) => (
+        <div
+          class={`hero-line-y absolute w-px ${position}`}
+          style={`--reveal-delay:${delay}s;background:linear-gradient(to bottom, rgba(219,247,255,0.04) ${stops})`}
+        />
+      ))
+    }
+    <div class="hero-line-x absolute left-0 right-0 top-[50%] h-px bg-hero/[0.04]" style="--reveal-delay:0.4s"></div>
+    <div class="hero-line-x absolute left-[15%] right-[15%] top-[20%] h-px bg-hero/[0.04]" style="--reveal-delay:0.1s"></div>
+  </div>
+
+  <div class="relative z-10 flex flex-col items-center px-4 mt-10 text-center">
+    <div
+      class="enter inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-hero/[0.06] bg-hero/[0.04] mb-6"
+      style={`${enter(0)};box-shadow:inset 0 0.5px 0.5px color-mix(in srgb, var(--color-hero) 24%, transparent), inset 0 -0.5px 0.5px color-mix(in srgb, var(--color-hero) 24%, transparent)`}
+    >
+      <span class="w-1.5 h-1.5 rounded-full bg-signal animate-[pulse-glow_2s_ease-in-out_infinite]"></span>
+      <span class="text-xs font-medium text-hero-white">Hermes agents now ship an OpenAI-compatible API</span>
+    </div>
+
+    <h1 class="enter m-0 leading-[1.04] tracking-[-0.46px] font-serif" style={`${enter(1)};font-weight:400`}>
+      <span class="block text-[clamp(2rem,5vw,46px)] text-hero-white">Deploy AI agents that</span>
+      <span class="block text-[clamp(2rem,5vw,46px)] text-hero-white">actually work.</span>
+    </h1>
+
+    <p
+      class="enter text-[20px] leading-[26px] tracking-[-0.1px] text-hero-white/80 max-w-[560px] mt-7 mx-auto"
+      style={enter(2)}
+    >
+      Pick a runtime, OpenClaw or Hermes, then customize your agent and put support, sales, and ops on autopilot. Zero vendor lock-in; your own private instance!
+    </p>
+
+    {/* One call to action, centred. Pricing is still reachable from the nav, the
+        footer and the pricing section below. */}
+    <div class="enter mt-8 flex items-center justify-center" style={enter(3)}>
+      <a href="/register?deploy=true" class="btn-green text-base">Try a Free Agent</a>
+    </div>
+  </div>
+</section>

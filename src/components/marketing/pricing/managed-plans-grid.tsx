@@ -1,6 +1,3 @@
-"use client"
-
-import Link from "next/link"
 import { motion } from "framer-motion"
 import { easing, spring } from "@/lib/motion"
 import { PLANS, formatUsd } from "@/configs/plans"
@@ -107,7 +104,7 @@ export function ManagedPlansGrid({ interval }: { interval: BillingInterval }) {
                 ))}
               </ul>
 
-              <Link
+              <a
                 href="/login?deploy=true"
                 className={`block text-center py-3 text-sm font-bold uppercase rounded-xl transition-all ${
                   plan.highlight
@@ -116,7 +113,7 @@ export function ManagedPlansGrid({ interval }: { interval: BillingInterval }) {
                 }`}
               >
                 Deploy Now
-              </Link>
+              </a>
             </motion.div>
           ))}
         </div>
@@ -148,12 +145,12 @@ export function ManagedPlansGrid({ interval }: { interval: BillingInterval }) {
                 ))}
               </div>
             </div>
-            <Link
+            <a
               href="/login?deploy=true"
               className="shrink-0 inline-flex items-center justify-center px-5 py-2.5 text-xs font-bold uppercase rounded-xl border border-accent-blue-rest text-text-loud hover:border-accent-blue-hover hover:text-accent-blue-rest transition-all"
             >
               Start Free
-            </Link>
+            </a>
           </motion.div>
 
           <motion.div

@@ -1,5 +1,3 @@
-"use client";
-
 import { motion } from "framer-motion";
 import { easing } from "@/lib/motion";
 import { RevealGroup, RevealItem } from "@/components/marketing/motion/reveal";
@@ -54,7 +52,6 @@ export function BackedBy() {
         <RevealGroup className="flex flex-wrap items-center justify-center gap-x-12 gap-y-8">
           {visible.map((p) => (
             <RevealItem key={p.slug} className="opacity-70 hover:opacity-100 transition-opacity">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 decoding="async"
                 alt={p.name}
@@ -63,7 +60,6 @@ export function BackedBy() {
                 src={`/assets/backed-by/${p.slug}.avif`}
               />
               {p.hasDark && (
-                // eslint-disable-next-line @next/next/no-img-element
                 <img
                   decoding="async"
                   alt={p.name}

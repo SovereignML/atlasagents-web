@@ -1,4 +1,3 @@
-import Link from "next/link"
 import { cn } from "@/lib/utils"
 import { Reveal } from "@/components/marketing/motion/reveal"
 
@@ -99,13 +98,13 @@ export function DecisionMatrix({
                     )}
                   >
                     {opt.cta && (
-                      <Link
+                      <a
                         href={opt.cta.href}
                         className="inline-flex items-center gap-1.5 text-[13px] font-medium text-signal hover:underline underline-offset-4"
                       >
                         {opt.cta.label}
                         <span aria-hidden>→</span>
-                      </Link>
+                      </a>
                     )}
                   </td>
                 ))}
@@ -150,13 +149,13 @@ export function DecisionMatrix({
               ))}
             </dl>
             {opt.cta && (
-              <Link
+              <a
                 href={opt.cta.href}
                 className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-medium text-signal hover:underline underline-offset-4"
               >
                 {opt.cta.label}
                 <span aria-hidden>→</span>
-              </Link>
+              </a>
             )}
           </Reveal>
         ))}

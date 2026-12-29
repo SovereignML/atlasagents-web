@@ -1,7 +1,3 @@
-"use client"
-
-import { useMemo, useState } from "react"
-import Link from "next/link"
 import { cn } from "@/lib/utils"
 import { Reveal } from "@/components/marketing/motion/reveal"
 
@@ -24,9 +20,9 @@ export type CatalogItem = {
 /**
  * Filterable card grid, used by /agents and /integrations.
  *
- * The filter is client state and the full item list is always in the DOM — the
- * page stays statically prerenderable and every item is present for search
- * engines and for users with JS off, who simply see everything unfiltered.
+ * Every item is in the HTML, for search engines and for users with JS off, who
+ * simply see everything unfiltered. `scripts/catalog-filter.ts` (imported by the
+ * two pages) wires the chips: `data-filter` to `data-group`.
  */
 export function CatalogGrid({
   items,
@@ -40,34 +36,15 @@ export function CatalogGrid({
   allLabel?: string
   columns?: 2 | 3 | 4
 }) {
-  const [active, setActive] = useState<string | null>(null)
-
-  const counts = useMemo(() => {
-    const map = new Map<string, number>()
-    for (const item of items) map.set(item.group, (map.get(item.group) ?? 0) + 1)
-    return map
-  }, [items])
-
-  const visible = active ? items.filter((i) => i.group === active) : items
+  const count = (group: string) => items.filter((i) => i.group === group).length
 
   return (
-    <div>
+    <div data-catalog>
       {groups && groups.length > 0 && (
         <Reveal className="mb-8 flex flex-wrap gap-2">
-          <FilterChip
-            active={active === null}
-            onClick={() => setActive(null)}
-            label={allLabel}
-            count={items.length}
-          />
+          <FilterChip active filter="" label={allLabel} count={items.length} />
           {groups.map((group) => (
-            <FilterChip
-              key={group}
-              active={active === group}
-              onClick={() => setActive(group)}
-              label={group}
-              count={counts.get(group) ?? 0}
-            />
+            <FilterChip key={group} filter={group} label={group} count={count(group)} />
           ))}
         </Reveal>
       )}
@@ -79,42 +56,32 @@ export function CatalogGrid({
           columns === 4 && "lg:grid-cols-4",
         )}
       >
-        {visible.map((item) => (
+        {items.map((item) => (
           <CatalogCard key={item.key} item={item} />
         ))}
       </div>
-
-      {visible.length === 0 && (
-        <p className="py-12 text-center text-[14px] text-hero/50">
-          Nothing in this group yet.
-        </p>
-      )}
     </div>
   )
 }
 
 function FilterChip({
-  active,
-  onClick,
+  active = false,
+  filter,
   label,
   count,
 }: {
-  active: boolean
-  onClick: () => void
+  active?: boolean
+  /** Group this chip shows; empty shows everything. */
+  filter: string
   label: string
   count: number
 }) {
   return (
     <button
       type="button"
-      onClick={onClick}
+      data-filter={filter}
       aria-pressed={active}
-      className={cn(
-        "inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-[13px] font-medium transition-colors",
-        active
-          ? "border-signal/40 bg-signal/10 text-hero-white"
-          : "border-hero/[0.10] text-hero/60 hover:border-hero/25 hover:text-hero-white",
-      )}
+      className="inline-flex items-center gap-2 rounded-full border border-hero/[0.10] px-4 py-1.5 text-[13px] font-medium text-hero/60 transition-colors hover:border-hero/25 hover:text-hero-white aria-pressed:border-signal/40 aria-pressed:bg-signal/10 aria-pressed:text-hero-white"
     >
       {label}
       <span className="font-mono text-[11px] tabular-nums text-hero/35">{count}</span>
@@ -163,13 +130,13 @@ function CatalogCard({ item }: { item: CatalogItem }) {
     // The Reveal wrapper is the grid item, so it carries the height the card
     // stretches into; the Link fills it.
     return (
-      <Reveal className="h-full">
-        <Link href={item.href} className={className}>
+      <Reveal data-group={item.group} className="h-full">
+        <a href={item.href} className={className}>
           {inner}
-        </Link>
+        </a>
       </Reveal>
     )
   }
 
-  return <Reveal className={className}>{inner}</Reveal>
+  return <Reveal data-group={item.group} className={className}>{inner}</Reveal>
 }

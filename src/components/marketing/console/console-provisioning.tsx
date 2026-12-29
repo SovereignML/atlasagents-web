@@ -1,5 +1,3 @@
-"use client"
-
 import { CheckCircle2, Circle, CircleDotDashed, Trash2 } from "lucide-react"
 import { DEPLOY_PHASES, DEPLOY_STAGES } from "@/configs/console-demo"
 import { cn } from "@/lib/utils"

@@ -1,22 +1,16 @@
-"use client"
+// The original SovereignWeb /comparison page. The route renders this plus the
+// approach-based table below it.
 
-// The original SovereignWeb /comparison page, moved out of the route verbatim
-// so the route itself can be a server component and render this plus the
-// approach-based table below it. Behaviour and markup are unchanged.
-
-import { motion } from "framer-motion"
+import type React from "react"
 import { Check, X, ArrowRight } from "lucide-react"
 import { BRANDING } from "@/configs/branding"
-import { easing } from "@/lib/motion"
+import { Reveal } from "@/components/marketing/motion/reveal"
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 20 },
-  visible: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: { delay: i * 0.12, duration: 0.7, ease: easing.outExpo },
-  }),
-}
+const ENTER = {
+  "--reveal-y": "20px",
+  "--reveal-blur": "0px",
+  "--reveal-duration": "0.7s",
+} as React.CSSProperties
 
 const comparisonRows = [
   { feature: "One-click AI agent deploy", us: true, vps: false, diy: false },
@@ -62,25 +56,19 @@ export function ComparisonOriginal() {
     <div>
       {/* Hero */}
       <section className="max-w-[1400px] mx-auto px-8 pb-16">
-        <motion.h1
-          className="text-[3.5rem] md:text-[4rem] font-bold leading-[1.1] text-[var(--text-primary)] max-w-4xl"
-          variants={fadeUp}
-          initial="hidden"
-          animate="visible"
-          custom={0}
+        <h1
+          className="text-[3.5rem] md:text-[4rem] font-bold leading-[1.1] text-[var(--text-primary)] max-w-4xl enter"
+          style={ENTER}
         >
           Why {BRANDING.name} vs{" "}
           <span className="text-primary">Traditional AI Deployment</span>
-        </motion.h1>
-        <motion.p
-          className="text-[var(--text-secondary)] text-lg mt-4 max-w-2xl"
-          variants={fadeUp}
-          initial="hidden"
-          animate="visible"
-          custom={1}
+        </h1>
+        <p
+          className="text-[var(--text-secondary)] text-lg mt-4 max-w-2xl enter"
+          style={{ ...ENTER, "--reveal-delay": "0.12s" } as React.CSSProperties}
         >
           Stop managing infrastructure. Start running AI systems.
-        </motion.p>
+        </p>
       </section>
 
       {/* Comparison Table */}
@@ -132,13 +120,11 @@ export function ComparisonOriginal() {
       <section className="max-w-[1400px] mx-auto px-8 pb-20">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {positioningBlocks.map((block, i) => (
-            <motion.div
+            <Reveal
               key={block.title}
-              variants={fadeUp}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              custom={i}
+              y={20}
+              blur={0}
+              delay={i * 0.12}
               className="rounded-2xl border border-[var(--border-color)] bg-[var(--card-bg-translucent)] shadow-[var(--shadow-sm)] p-8 transition-all duration-300 hover:border-primary hover:-translate-y-1"
             >
               <h3 className="text-xl font-bold text-primary mb-4">
@@ -147,7 +133,7 @@ export function ComparisonOriginal() {
               <p className="text-[var(--text-secondary)] text-sm leading-relaxed">
                 {block.desc}
               </p>
-            </motion.div>
+            </Reveal>
           ))}
         </div>
       </section>

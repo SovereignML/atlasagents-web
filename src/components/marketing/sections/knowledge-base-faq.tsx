@@ -1,9 +1,4 @@
-"use client";
-
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { easing, spring } from "@/lib/motion";
-import Link from "next/link";
+import { Reveal } from "@/components/marketing/motion/reveal";
 import { ChevronDown } from "lucide-react";
 import { BRANDING } from "@/configs/branding"
 import { DEPLOYMENT_MODES } from "@/configs/deployment-modes"
@@ -119,64 +114,46 @@ const decisionFaqs: Faq[] = [
 ];
 
 function FAQItem({ q, a, link, index }: Faq & { index: number }) {
-  const [open, setOpen] = useState(false);
-
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20, filter: "blur(4px)" }}
-      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-      viewport={{ once: true, amount: 0.5 }}
-      transition={{ duration: 0.5, delay: index * 0.06, ease: easing.outExpo }}
-      className={`relative glass-subtle rounded-2xl overflow-hidden transition-shadow duration-300 ${open ? "shadow-[0_0_30px_var(--glass-glow)]" : ""}`}
+    <Reveal
+      data-accordion
+      y={20}
+      duration={0.5}
+      delay={index * 0.06}
+      amount={0.5}
+      className="group/faq relative glass-subtle rounded-2xl overflow-hidden transition-shadow duration-300 data-open:shadow-[0_0_30px_var(--glass-glow)]"
     >
       {/* Animated accent bar — scales in on open instead of snapping a border
           (no layout shift, unlike a real left-border). */}
-      <motion.span
+      <span
         aria-hidden
-        className="absolute left-0 top-0 bottom-0 w-[2px] bg-accent-blue-rest origin-top"
-        initial={false}
-        animate={{ scaleY: open ? 1 : 0, opacity: open ? 1 : 0 }}
-        transition={spring.snappy}
+        className="absolute left-0 top-0 bottom-0 w-[2px] bg-accent-blue-rest origin-top scale-y-0 opacity-0 transition duration-300 group-data-open/faq:scale-y-100 group-data-open/faq:opacity-100"
       />
       <button
-        onClick={() => setOpen(!open)}
+        type="button"
         className="w-full flex justify-between items-center p-5 text-left cursor-pointer"
       >
         <span className="text-base font-semibold text-text-loud pr-4">{q}</span>
-        <motion.div
-          animate={{ rotate: open ? 180 : 0 }}
-          transition={spring.snappy}
-          className="shrink-0"
-        >
-          <ChevronDown className="w-4 h-4 text-accent-blue-rest" />
-        </motion.div>
+        <ChevronDown className="w-4 h-4 shrink-0 text-accent-blue-rest transition-transform duration-300 group-data-open/faq:rotate-180" />
       </button>
 
-      <AnimatePresence initial={false}>
-        {open && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3, ease: easing.outExpo }}
-            className="overflow-hidden"
-          >
+      <div className="accordion-panel">
+        <div>
             <div className="px-5 pb-5">
               <p className="text-sm text-text-secondary leading-relaxed">{a}</p>
               {link && (
-                <Link
+                <a
                   href={link.href}
                   className="mt-3 inline-flex items-center gap-2 text-[13px] font-medium text-signal hover:underline underline-offset-4"
                 >
                   {link.label}
                   <span aria-hidden>→</span>
-                </Link>
+                </a>
               )}
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.div>
+        </div>
+      </div>
+    </Reveal>
   );
 }
 
